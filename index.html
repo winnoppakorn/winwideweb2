@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Win | Coming Soon</title>
+<title>WIN | Coming Soon</title>
 
 <style>
 * {
@@ -16,30 +16,85 @@
 body {
     min-height: 100vh;
     display: flex;
-    align-items: center;
     justify-content: center;
-    font-family: Arial, Helvetica, sans-serif;
-    color: #ffffff;
-    background:
-      radial-gradient(ellipse at 75% 20%,
-      #172c55 0%, transparent 45%),
-      linear-gradient(135deg, #080d19, #101a30);
+    align-items: center;
     overflow: hidden;
+    font-family: Arial, sans-serif;
+    color: white;
+    background:
+      radial-gradient(circle at 50% 40%,
+      #142b50, #080d19 70%);
 }
 
+/* Background particles */
+.particles span {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #60a5fa;
+    border-radius: 50%;
+    opacity: .5;
+    animation: float 8s infinite ease-in-out;
+}
+
+.particles span:nth-child(1) {
+    top: 20%; left: 15%;
+}
+.particles span:nth-child(2) {
+    top: 70%; left: 25%;
+    animation-delay: 2s;
+}
+.particles span:nth-child(3) {
+    top: 30%; left: 80%;
+    animation-delay: 1s;
+}
+.particles span:nth-child(4) {
+    top: 80%; left: 75%;
+    animation-delay: 3s;
+}
+.particles span:nth-child(5) {
+    top: 50%; left: 50%;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    0%,100% {
+        transform: translateY(0);
+        opacity: .2;
+    }
+    50% {
+        transform: translateY(-35px);
+        opacity: .9;
+    }
+}
+
+/* Main content */
 .container {
+    position: relative;
+    z-index: 2;
     width: 90%;
     max-width: 850px;
     text-align: center;
-    padding: 40px 20px;
-    animation: fadeIn 1.5s ease;
+    padding: 30px 20px;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .logo {
-    font-size: 26px;
+    font-size: 27px;
     font-weight: bold;
-    letter-spacing: 5px;
-    margin-bottom: 75px;
+    letter-spacing: 6px;
+    margin-bottom: 65px;
 }
 
 .logo span {
@@ -47,10 +102,29 @@ body {
 }
 
 .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     color: #60a5fa;
     font-size: 12px;
-    letter-spacing: 5px;
+    letter-spacing: 4px;
     margin-bottom: 25px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background: #4ade80;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #4ade80;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        opacity: .3;
+        box-shadow: 0 0 2px #4ade80;
+    }
 }
 
 h1 {
@@ -64,6 +138,27 @@ h1 span {
     color: #60a5fa;
 }
 
+/* Scanning light */
+.scan {
+    background: linear-gradient(
+        90deg,
+        #60a5fa 20%,
+        #ffffff 50%,
+        #60a5fa 80%
+    );
+    background-size: 200% auto;
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    animation: scan 3s linear infinite;
+}
+
+@keyframes scan {
+    to {
+        background-position: 200% center;
+    }
+}
+
 .description {
     max-width: 570px;
     margin: auto;
@@ -72,6 +167,7 @@ h1 span {
     line-height: 1.8;
 }
 
+/* Progress bar */
 .progress-box {
     margin: 55px auto 0;
     max-width: 400px;
@@ -83,92 +179,158 @@ h1 span {
     color: #9caec7;
     font-size: 11px;
     letter-spacing: 2px;
-    margin-bottom: 12px;
+    margin-bottom: 13px;
 }
 
 .progress {
-    height: 4px;
+    position: relative;
+    height: 5px;
     background: #263650;
-    border-radius: 10px;
+    border-radius: 20px;
     overflow: hidden;
 }
 
 .progress-bar {
+    position: absolute;
     height: 100%;
-    width: 0;
-    background: #60a5fa;
-    animation: load 2s ease forwards;
+    width: 35%;
+    border-radius: 20px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #60a5fa,
+        #ffffff,
+        #60a5fa
+    );
+    box-shadow: 0 0 15px #60a5fa;
+    animation: loading 2s ease-in-out infinite;
+}
+
+@keyframes loading {
+    0% {
+        left: -35%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* Live update */
+.live-text {
+    margin-top: 20px;
+    color: #60a5fa;
+    font-size: 11px;
+    letter-spacing: 3px;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: .35; }
 }
 
 .footer {
-    margin-top: 75px;
+    margin-top: 70px;
     color: #64748b;
-    font-size: 11px;
+    font-size: 10px;
     letter-spacing: 2px;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes load {
-    to { width: 65%; }
+    line-height: 2;
 }
 
 @media(max-width: 600px) {
     .logo { margin-bottom: 55px; }
     .description { font-size: 14px; }
-    .footer { margin-top: 60px; }
+    .footer { margin-top: 55px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<div class="particles">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
 <div class="container">
 
-    <div class="logo">WIN N<span>.</span></div>
+    <div class="logo">WIN<span>.</span></div>
 
     <div class="status">
-        A NEW JOURNEY BEGINS
+        <span class="dot"></span>
+        SYSTEM IN DEVELOPMENT
     </div>
 
     <h1>
         Something<br>
-        Awesome Is<br>
+        <span class="scan">Awesome Is</span><br>
         Coming <span>Soon.</span>
     </h1>
 
     <p class="description">
-        Get ready to explore Win's web development
-        journey. New ideas, new skills, and exciting
-        projects are on their way.
+        A new digital experience is on its way.
+        Follow Win's journey as ideas turn into code
+        and creativity becomes reality.
     </p>
 
     <div class="progress-box">
+
         <div class="progress-info">
             <span>WEBSITE DEVELOPMENT</span>
-            <span>IN PROGRESS</span>
+            <span>UPDATING...</span>
         </div>
 
         <div class="progress">
             <div class="progress-bar"></div>
         </div>
+
+        <div class="live-text" id="liveText">
+            INITIALIZING NEW IDEAS...
+        </div>
+
     </div>
 
     <div class="footer">
-        DESIGNED & DEVELOPED BY WIN<br><br>
+        DESIGNED & DEVELOPED BY WIN<br>
         © 2026 WIN. ALL RIGHTS RESERVED.
     </div>
 
 </div>
+
+<script>
+const messages = [
+    "INITIALIZING NEW IDEAS...",
+    "WRITING NEW CODE...",
+    "BUILDING SOMETHING AWESOME...",
+    "UPDATING THE WEBSITE...",
+    "COMING SOON..."
+];
+
+let index = 0;
+
+setInterval(() => {
+    index = (index + 1) % messages.length;
+
+    const text = document.getElementById("liveText");
+
+    text.style.opacity = 0;
+
+    setTimeout(() => {
+        text.textContent = messages[index];
+        text.style.opacity = 1;
+    }, 400);
+
+}, 2500);
+</script>
 
 </body>
 </html>
