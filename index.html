@@ -2,335 +2,724 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WIN N. | Coming Soon</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+  <title>Win N. | Personal Website</title>
 
-body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    font-family: Arial, sans-serif;
-    color: white;
-    background:
-      radial-gradient(circle at 50% 40%,
-      #142b50, #080d19 70%);
-}
+  <meta name="description"
+    content="Welcome to Win N.'s personal website. A new digital journey is coming soon.">
 
-/* Background particles */
-.particles span {
-    position: absolute;
-    width: 3px;
-    height: 3px;
-    background: #60a5fa;
-    border-radius: 50%;
-    opacity: .5;
-    animation: float 8s infinite ease-in-out;
-}
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-.particles span:nth-child(1) {
-    top: 20%; left: 15%;
-}
-.particles span:nth-child(2) {
-    top: 70%; left: 25%;
-    animation-delay: 2s;
-}
-.particles span:nth-child(3) {
-    top: 30%; left: 80%;
-    animation-delay: 1s;
-}
-.particles span:nth-child(4) {
-    top: 80%; left: 75%;
-    animation-delay: 3s;
-}
-.particles span:nth-child(5) {
-    top: 50%; left: 50%;
-    animation-delay: 4s;
-}
+  <style>
 
-@keyframes float {
-    0%,100% {
-        transform: translateY(0);
-        opacity: .2;
+    /* =========================
+       1. COLOR & GLOBAL SETTINGS
+    ========================= */
+
+    :root {
+      --red: #B51F32;
+      --dark-red: #92172A;
+      --light-red: #F9EDEF;
+      --text: #292929;
+      --muted: #777777;
+      --white: #FFFFFF;
+      --background: #F7F7F7;
     }
-    50% {
-        transform: translateY(-35px);
-        opacity: .9;
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
-}
 
-/* Main content */
-.container {
-    position: relative;
-    z-index: 2;
-    width: 90%;
-    max-width: 850px;
-    text-align: center;
-    padding: 30px 20px;
-    animation: appear 1.5s ease;
-}
+    html {
+      scroll-behavior: smooth;
+    }
 
-@keyframes appear {
-    from {
+    body {
+      font-family: 'Poppins', 'Kanit', sans-serif;
+      color: var(--text);
+      background: var(--background);
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+
+    /* =========================
+       2. HEADER
+    ========================= */
+
+    header {
+      width: 100%;
+      height: 82px;
+      background: var(--white);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 8%;
+      position: relative;
+      z-index: 10;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 43px;
+      height: 43px;
+      background: var(--red);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 25px;
+      font-weight: 800;
+      border-radius: 8px;
+    }
+
+    .logo-text h2 {
+      color: var(--red);
+      font-size: 20px;
+      letter-spacing: 2px;
+    }
+
+    .logo-text p {
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+    }
+
+    nav a {
+      font-size: 12px;
+      font-weight: 600;
+      color: #555;
+      letter-spacing: 1px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--red);
+    }
+
+
+    /* =========================
+       3. ANNOUNCEMENT BAR
+    ========================= */
+
+    .announcement {
+      background: var(--dark-red);
+      color: white;
+      height: 36px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .marquee {
+      white-space: nowrap;
+      animation: marquee 25s linear infinite;
+      font-size: 11px;
+      letter-spacing: 2px;
+      font-weight: 500;
+    }
+
+    @keyframes marquee {
+      from {
+        transform: translateX(100%);
+      }
+      to {
+        transform: translateX(-100%);
+      }
+    }
+
+
+    /* =========================
+       4. HERO SECTION
+    ========================= */
+
+    .hero {
+      min-height: 680px;
+      display: flex;
+      align-items: center;
+      padding: 80px 10%;
+      position: relative;
+      overflow: hidden;
+
+      /* School background image */
+      background-image: url(
+        "https://upload.wikimedia.org/wikipedia/commons/5/5c/%E0%B8%AA%E0%B8%B2%E0%B8%98%E0%B8%B4%E0%B8%95%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B2%E0%B8%99%E0%B8%A1%E0%B8%B4%E0%B8%95%E0%B8%A3.jpg"
+      );
+
+      background-size: cover;
+      background-position: center 45%;
+      background-repeat: no-repeat;
+    }
+
+    /* White transparent overlay */
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+
+      background: linear-gradient(
+        90deg,
+        rgba(255,255,255,0.95) 0%,
+        rgba(255,255,255,0.88) 45%,
+        rgba(255,255,255,0.55) 100%
+      );
+
+      z-index: 1;
+    }
+
+    .hero-content {
+      max-width: 720px;
+      position: relative;
+      z-index: 2;
+      animation: fadeUp 1.2s ease;
+    }
+
+    .hero-label {
+      display: inline-block;
+      background: var(--light-red);
+      color: var(--red);
+      padding: 8px 17px;
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 68px);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -2px;
+    }
+
+    .hero h1 span {
+      color: var(--red);
+      display: block;
+    }
+
+    .hero-description {
+      color: #555;
+      font-size: 15px;
+      line-height: 1.9;
+      max-width: 580px;
+      margin-top: 25px;
+      margin-bottom: 30px;
+    }
+
+    .hero-button {
+      display: inline-block;
+      padding: 14px 28px;
+      background: var(--red);
+      color: white;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transition: 0.3s;
+    }
+
+    .hero-button:hover {
+      background: var(--dark-red);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(181,31,50,0.2);
+    }
+
+
+    /* =========================
+       5. DEVELOPMENT STATUS
+    ========================= */
+
+    .status-section {
+      padding: 70px 10%;
+      background: #F7F7F7;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-heading p {
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+
+    .section-heading h2 {
+      font-size: 30px;
+      font-weight: 700;
+    }
+
+    .status-card {
+      max-width: 850px;
+      margin: auto;
+      padding: 35px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 5px 30px rgba(0,0,0,0.04);
+    }
+
+    .status-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .status-top h3 {
+      font-size: 15px;
+      letter-spacing: 1px;
+    }
+
+    .status-badge {
+      background: #E8F5E9;
+      color: #27833A;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 30px;
+    }
+
+    .progress-track {
+      height: 9px;
+      background: #EEEEEE;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 65%;
+      background: var(--red);
+      border-radius: 20px;
+      animation: progress 2s ease;
+    }
+
+    @keyframes progress {
+      from { width: 0; }
+      to { width: 65%; }
+    }
+
+    .status-message {
+      margin-top: 18px;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #32A852;
+      margin-right: 8px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+
+    /* =========================
+       6. MESSAGE SECTION
+    ========================= */
+
+    .message-section {
+      padding: 65px 10%;
+      text-align: center;
+      background: white;
+    }
+
+    .message-section h2 {
+      font-size: 25px;
+      color: var(--red);
+      margin-bottom: 15px;
+    }
+
+    .message-section p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 2;
+    }
+
+
+    /* =========================
+       7. FOOTER
+    ========================= */
+
+    footer {
+      background: var(--dark-red);
+      color: white;
+      text-align: center;
+      padding: 30px 15px;
+    }
+
+    footer h3 {
+      font-size: 13px;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    footer p {
+      font-size: 10px;
+      color: #F5DDE1;
+      letter-spacing: 1px;
+    }
+
+    .photo-credit {
+      margin-top: 12px;
+      font-size: 10px;
+      color: #F5DDE1;
+    }
+
+    .photo-credit a {
+      color: white;
+      text-decoration: underline;
+    }
+
+
+    /* =========================
+       8. ANIMATIONS
+    ========================= */
+
+    @keyframes fadeUp {
+      from {
         opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
+        transform: translateY(30px);
+      }
+      to {
         opacity: 1;
         transform: translateY(0);
+      }
     }
-}
 
-.logo {
-    font-size: 27px;
-    font-weight: bold;
-    letter-spacing: 6px;
-    margin-bottom: 65px;
-}
 
-.logo span {
-    color: #60a5fa;
-}
+    /* =========================
+       9. RESPONSIVE MOBILE
+    ========================= */
 
-.status {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    color: #60a5fa;
-    font-size: 12px;
-    letter-spacing: 4px;
-    margin-bottom: 25px;
-}
+    @media (max-width: 768px) {
 
-.dot {
-    width: 8px;
-    height: 8px;
-    background: #4ade80;
-    border-radius: 50%;
-    box-shadow: 0 0 12px #4ade80;
-    animation: pulse 1.5s infinite;
-}
+      header {
+        height: auto;
+        min-height: 75px;
+        padding: 15px 6%;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
 
-@keyframes pulse {
-    50% {
-        opacity: .3;
-        box-shadow: 0 0 2px #4ade80;
+      nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      nav a {
+        font-size: 9px;
+      }
+
+      .hero {
+        min-height: 620px;
+        padding: 65px 7%;
+        background-position: 58% center;
+      }
+
+      .hero::before {
+        background: rgba(255,255,255,0.87);
+      }
+
+      .hero h1 {
+        font-size: 43px;
+      }
+
+      .hero-description {
+        font-size: 13px;
+      }
+
+      .status-section {
+        padding: 55px 6%;
+      }
+
+      .status-card {
+        padding: 25px 20px;
+      }
+
+      .status-top {
+        align-items: flex-start;
+        gap: 10px;
+        flex-direction: column;
+      }
+
+      .section-heading h2 {
+        font-size: 25px;
+      }
+
     }
-}
 
-h1 {
-    font-size: clamp(42px, 8vw, 76px);
-    line-height: 1.12;
-    font-weight: 800;
-    margin-bottom: 25px;
-}
 
-h1 span {
-    color: #60a5fa;
-}
+    /* Respect reduced motion settings */
 
-/* Scanning light */
-.scan {
-    background: linear-gradient(
-        90deg,
-        #60a5fa 20%,
-        #ffffff 50%,
-        #60a5fa 80%
-    );
-    background-size: 200% auto;
-    color: transparent;
-    background-clip: text;
-    -webkit-background-clip: text;
-    animation: scan 3s linear infinite;
-}
-
-@keyframes scan {
-    to {
-        background-position: 200% center;
-    }
-}
-
-.description {
-    max-width: 570px;
-    margin: auto;
-    color: #aab8ce;
-    font-size: 16px;
-    line-height: 1.8;
-}
-
-/* Progress bar */
-.progress-box {
-    margin: 55px auto 0;
-    max-width: 400px;
-}
-
-.progress-info {
-    display: flex;
-    justify-content: space-between;
-    color: #9caec7;
-    font-size: 11px;
-    letter-spacing: 2px;
-    margin-bottom: 13px;
-}
-
-.progress {
-    position: relative;
-    height: 5px;
-    background: #263650;
-    border-radius: 20px;
-    overflow: hidden;
-}
-
-.progress-bar {
-    position: absolute;
-    height: 100%;
-    width: 35%;
-    border-radius: 20px;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #60a5fa,
-        #ffffff,
-        #60a5fa
-    );
-    box-shadow: 0 0 15px #60a5fa;
-    animation: loading 2s ease-in-out infinite;
-}
-
-@keyframes loading {
-    0% {
-        left: -35%;
-    }
-    100% {
-        left: 100%;
-    }
-}
-
-/* Live update */
-.live-text {
-    margin-top: 20px;
-    color: #60a5fa;
-    font-size: 11px;
-    letter-spacing: 3px;
-    animation: blink 1.5s infinite;
-}
-
-@keyframes blink {
-    50% { opacity: .35; }
-}
-
-.footer {
-    margin-top: 70px;
-    color: #64748b;
-    font-size: 10px;
-    letter-spacing: 2px;
-    line-height: 2;
-}
-
-@media(max-width: 600px) {
-    .logo { margin-bottom: 55px; }
-    .description { font-size: 14px; }
-    .footer { margin-top: 55px; }
-}
-
-@media(prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
     }
-}
-</style>
+
+  </style>
 </head>
+
 
 <body>
 
-<div class="particles">
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-</div>
+  <!-- HEADER -->
 
-<div class="container">
+  <header>
 
-    <div class="logo">WIN N<span>.</span></div>
+    <div class="logo">
 
-    <div class="status">
-        <span class="dot"></span>
-        SYSTEM IN DEVELOPMENT
+      <div class="logo-icon">W.</div>
+
+      <div class="logo-text">
+        <h2>WIN N.</h2>
+        <p>PERSONAL WEBSITE</p>
+      </div>
+
     </div>
 
-    <h1>
-        Something<br>
-        <span class="scan">Awesome Is</span><br>
-        Coming <span>Soon.</span>
-    </h1>
 
-    <p class="description">
-        A new digital experience is on its way.
-        Follow Win N.'s journey as ideas turn into code
-        and creativity becomes reality.
+    <nav>
+      <a href="#home">HOME</a>
+      <a href="#about">ABOUT</a>
+      <a href="#journey">MY JOURNEY</a>
+      <a href="#updates">UPDATES</a>
+    </nav>
+
+  </header>
+
+
+  <!-- ANNOUNCEMENT BAR -->
+
+  <div class="announcement">
+
+    <div class="marquee">
+      ✦ A NEW DIGITAL JOURNEY IS COMING SOON
+      ✦ NEW IDEAS · NEW SKILLS · NEW EXPERIENCES
+      ✦ STAY TUNED FOR SOMETHING EXCITING
+    </div>
+
+  </div>
+
+
+  <!-- HERO SECTION -->
+
+  <section class="hero" id="home">
+
+    <div class="hero-content">
+
+      <div class="hero-label">
+        WELCOME TO MY WEBSITE
+      </div>
+
+      <h1>
+        A New Journey Is
+        <span>About to Begin.</span>
+      </h1>
+
+      <p class="hero-description">
+        Get ready to explore Win N.'s web development journey.
+        New ideas, new skills, and exciting projects are on their way.
+        This is just the beginning of something amazing.
+      </p>
+
+      <a href="#journey" class="hero-button">
+        EXPLORE MY JOURNEY →
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- DEVELOPMENT STATUS -->
+
+  <section class="status-section" id="journey">
+
+    <div class="section-heading">
+
+      <p>THE JOURNEY BEGINS</p>
+
+      <h2>Something Exciting Is Coming!</h2>
+
+    </div>
+
+
+    <div class="status-card">
+
+      <div class="status-top">
+
+        <h3>WEBSITE DEVELOPMENT</h3>
+
+        <div class="status-badge">
+          ● IN PROGRESS
+        </div>
+
+      </div>
+
+
+      <div class="progress-track">
+
+        <div class="progress-bar"></div>
+
+      </div>
+
+
+      <div class="status-message">
+
+        <span class="status-dot"></span>
+
+        <span id="live-message">
+          INITIALIZING NEW IDEAS...
+        </span>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ABOUT SECTION -->
+
+  <section class="message-section" id="about">
+
+    <h2>Welcome to My Digital World.</h2>
+
+    <p>
+      A new digital experience is on its way.<br>
+      Follow along as ideas turn into code and creativity
+      becomes reality.
     </p>
 
-    <div class="progress-box">
+  </section>
 
-        <div class="progress-info">
-            <span>WEBSITE DEVELOPMENT</span>
-            <span>UPDATING...</span>
-        </div>
 
-        <div class="progress">
-            <div class="progress-bar"></div>
-        </div>
+  <!-- UPDATES SECTION -->
 
-        <div class="live-text" id="liveText">
-            INITIALIZING NEW IDEAS...
-        </div>
+  <section class="message-section" id="updates">
+
+    <h2>Stay Tuned!</h2>
+
+    <p>
+      New updates, creative projects, and exciting experiences
+      are coming soon.<br>
+      Thank you for visiting my website.
+    </p>
+
+  </section>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <h3>DESIGNED & DEVELOPED BY WIN N.</h3>
+
+    <p>
+      © 2026 WIN N. ALL RIGHTS RESERVED.
+    </p>
+
+    <div class="photo-credit">
+
+      Background photo:
+      <a
+        href="https://commons.wikimedia.org/wiki/File:%E0%B8%AA%E0%B8%B2%E0%B8%98%E0%B8%B4%E0%B8%95%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B2%E0%B8%99%E0%B8%A1%E0%B8%B4%E0%B8%95%E0%B8%A3.jpg"
+        target="_blank"
+        rel="noopener noreferrer">
+        Reversemos.sapanaht
+      </a>
+      ·
+      <a href="https://creativecommons.org/licenses/by/4.0/"
+         target="_blank"
+         rel="noopener noreferrer">
+        CC BY 4.0
+      </a>
 
     </div>
 
-    <div class="footer">
-        DESIGNED & DEVELOPED BY WIN N.<br>
-        © 2026 WIN N. ALL RIGHTS RESERVED.
-    </div>
+  </footer>
 
-</div>
 
-<script>
-const messages = [
-    "INITIALIZING NEW IDEAS...",
-    "WRITING NEW CODE...",
-    "BUILDING SOMETHING AWESOME...",
-    "UPDATING THE WEBSITE...",
-    "COMING SOON..."
-];
+  <!-- JAVASCRIPT: LIVE UPDATE -->
 
-let index = 0;
+  <script>
 
-setInterval(() => {
-    index = (index + 1) % messages.length;
+    const messages = [
+      "INITIALIZING NEW IDEAS...",
+      "WRITING NEW CODE...",
+      "BUILDING SOMETHING AWESOME...",
+      "UPDATING THE WEBSITE...",
+      "COMING SOON..."
+    ];
 
-    const text = document.getElementById("liveText");
+    let currentMessage = 0;
 
-    text.style.opacity = 0;
+    const liveMessage =
+      document.getElementById("live-message");
 
-    setTimeout(() => {
-        text.textContent = messages[index];
-        text.style.opacity = 1;
-    }, 400);
+    setInterval(() => {
 
-}, 2500);
-</script>
+      currentMessage =
+        (currentMessage + 1) % messages.length;
+
+      liveMessage.style.opacity = 0;
+
+      setTimeout(() => {
+
+        liveMessage.textContent =
+          messages[currentMessage];
+
+        liveMessage.style.opacity = 1;
+
+      }, 400);
+
+    }, 2500);
+
+  </script>
 
 </body>
 </html>
