@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Win | Coming Soon</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #ffffff;
+    background:
+      radial-gradient(ellipse at 75% 20%,
+      #172c55 0%, transparent 45%),
+      linear-gradient(135deg, #080d19, #101a30);
+    overflow: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 850px;
+    text-align: center;
+    padding: 40px 20px;
+    animation: fadeIn 1.5s ease;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    margin-bottom: 75px;
+}
+
+.logo span {
+    color: #60a5fa;
+}
+
+.status {
+    color: #60a5fa;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(42px, 8vw, 76px);
+    line-height: 1.12;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+h1 span {
+    color: #60a5fa;
+}
+
+.description {
+    max-width: 570px;
+    margin: auto;
+    color: #aab8ce;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.progress-box {
+    margin: 55px auto 0;
+    max-width: 400px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    color: #9caec7;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.progress {
+    height: 4px;
+    background: #263650;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0;
+    background: #60a5fa;
+    animation: load 2s ease forwards;
+}
+
+.footer {
+    margin-top: 75px;
+    color: #64748b;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes load {
+    to { width: 65%; }
+}
+
+@media(max-width: 600px) {
+    .logo { margin-bottom: 55px; }
+    .description { font-size: 14px; }
+    .footer { margin-top: 60px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">WIN<span>.</span></div>
+
+    <div class="status">
+        A NEW JOURNEY BEGINS
+    </div>
+
+    <h1>
+        Something<br>
+        Awesome Is<br>
+        Coming <span>Soon.</span>
+    </h1>
+
+    <p class="description">
+        Get ready to explore Win's web development
+        journey. New ideas, new skills, and exciting
+        projects are on their way.
+    </p>
+
+    <div class="progress-box">
+        <div class="progress-info">
+            <span>WEBSITE DEVELOPMENT</span>
+            <span>IN PROGRESS</span>
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar"></div>
+        </div>
+    </div>
+
+    <div class="footer">
+        DESIGNED & DEVELOPED BY WIN<br><br>
+        © 2026 WIN. ALL RIGHTS RESERVED.
+    </div>
+
+</div>
+
+</body>
+</html>
