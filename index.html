@@ -14,9 +14,9 @@
 
 <style>
 
-/* =================================
+/* =====================================
    1. GLOBAL SETTINGS
-================================= */
+===================================== */
 
 :root {
   --royal: #172A78;
@@ -38,7 +38,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 95px;
+  scroll-padding-top: 100px;
 }
 
 body {
@@ -53,10 +53,10 @@ a {
   text-decoration: none;
 }
 
-/* =================================
+/* =====================================
    2. ELEPHANT WATERMARK
-   Hidden from homepage
-================================= */
+   Excluded from homepage
+===================================== */
 
 body::before {
   content: "";
@@ -73,8 +73,6 @@ body::before {
   opacity: 0.18;
 }
 
-/* Keep website content above watermark */
-
 header,
 .announcement,
 main,
@@ -83,9 +81,9 @@ footer {
   z-index: 1;
 }
 
-/* =================================
+/* =====================================
    3. HEADER
-================================= */
+===================================== */
 
 header {
   min-height: 82px;
@@ -111,7 +109,7 @@ header {
   flex-shrink: 0;
 }
 
-/* Shield-inspired WN Logo */
+/* Small WN Shield Logo */
 
 .logo-icon {
   width: 52px;
@@ -151,6 +149,8 @@ header {
   letter-spacing: 2px;
 }
 
+/* Navigation */
+
 nav {
   display: flex;
   align-items: center;
@@ -169,9 +169,9 @@ nav a:hover {
   color: white;
 }
 
-/* =================================
+/* =====================================
    4. ANNOUNCEMENT BAR
-================================= */
+===================================== */
 
 .announcement {
   height: 35px;
@@ -196,7 +196,32 @@ nav a:hover {
   from { transform: translateX(100%); }
   to { transform: translateX(-100%); }
 }
-/* HOMEPAGE LOGO */
+
+/* =====================================
+   5. HERO / HOMEPAGE
+   White background + Large WN Logo
+===================================== */
+
+.hero {
+  min-height: min(680px, 80svh);
+
+  display: flex;
+  align-items: center;
+
+  padding: clamp(45px, 8vw, 100px) 10%;
+
+  position: relative;
+  z-index: 1;
+
+  background: #FFFFFF;
+}
+
+.hero-content {
+  max-width: 700px;
+  animation: fadeUp 1s ease;
+}
+
+/* Large WN Shield Logo */
 
 .hero-logo {
   width: 105px;
@@ -223,39 +248,6 @@ nav a:hover {
   box-shadow:
     inset 0 0 0 4px #ffffff20,
     0 6px 18px #101D5830;
-}
-
-@media (max-width: 600px) {
-  .hero-logo {
-    width: 82px;
-    height: 90px;
-    font-size: 27px;
-    margin-bottom: 22px;
-  }
-}
-/* =================================
-   5. HERO / HOMEPAGE
-   No elephant watermark here
-================================= */
-
-.hero {
-  min-height: min(680px, 80svh);
-
-  display: flex;
-  align-items: center;
-
-  padding: clamp(45px, 8vw, 100px) 10%;
-
-  position: relative;
-  z-index: 1;
-
-  /* Completely remove elephant image */
-  background: #FFFFFF !important;
-}
-
-.hero-content {
-  max-width: 700px;
-  animation: fadeUp 1s ease;
 }
 
 .hero-label {
@@ -318,9 +310,9 @@ nav a:hover {
   transform: translateY(-3px);
 }
 
-/* =================================
+/* =====================================
    6. GENERAL SECTION
-================================= */
+===================================== */
 
 .section {
   padding: clamp(55px, 7vw, 85px) 9%;
@@ -350,9 +342,9 @@ nav a:hover {
   margin-top: 10px;
 }
 
-/* =================================
+/* =====================================
    7. STATUS SECTION
-================================= */
+===================================== */
 
 .status-section {
   background: rgba(243,245,250,.88);
@@ -368,7 +360,6 @@ nav a:hover {
   border-radius: 12px;
 
   border: 1px solid #E5E8F1;
-
   box-shadow: 0 5px 30px #101D5810;
 }
 
@@ -427,6 +418,7 @@ nav a:hover {
   font-size: 10px;
   color: var(--muted);
   letter-spacing: 1px;
+  transition: opacity .4s;
 }
 
 .status-dot {
@@ -445,9 +437,9 @@ nav a:hover {
   50% { opacity: .3; }
 }
 
-/* =================================
+/* =====================================
    8. ABOUT SECTION
-================================= */
+===================================== */
 
 .about-section {
   background: rgba(255,255,255,.86);
@@ -465,9 +457,9 @@ nav a:hover {
   line-height: 2.1;
 }
 
-/* =================================
+/* =====================================
    9. PROJECTS SECTION
-================================= */
+===================================== */
 
 .projects-section {
   background: rgba(243,245,250,.88);
@@ -489,8 +481,8 @@ nav a:hover {
   padding: 28px 23px;
 
   border: 1px solid #E6E9F2;
-
   box-shadow: 0 5px 20px #101D5808;
+
   transition: .25s;
 }
 
@@ -526,9 +518,9 @@ nav a:hover {
   line-height: 1.8;
 }
 
-/* =================================
+/* =====================================
    10. LEARNING JOURNEY
-================================= */
+===================================== */
 
 .journey-section {
   background: rgba(255,255,255,.86);
@@ -573,9 +565,9 @@ nav a:hover {
   line-height: 1.7;
 }
 
-/* =================================
-   11. CONTACT SECTION
-================================= */
+/* =====================================
+   11. CONTACT
+===================================== */
 
 .contact-section {
   background: rgba(243,245,250,.88);
@@ -589,9 +581,9 @@ nav a:hover {
   margin-bottom: 25px;
 }
 
-/* =================================
+/* =====================================
    12. FOOTER
-================================= */
+===================================== */
 
 footer {
   background: var(--navy);
@@ -614,9 +606,9 @@ footer p {
   font-size: 10px;
 }
 
-/* =================================
-   13. ANIMATION
-================================= */
+/* =====================================
+   13. ANIMATIONS
+===================================== */
 
 @keyframes fadeUp {
   from {
@@ -630,9 +622,9 @@ footer p {
   }
 }
 
-/* =================================
+/* =====================================
    14. TABLET
-================================= */
+===================================== */
 
 @media (max-width: 900px) {
 
@@ -658,9 +650,9 @@ footer p {
   }
 }
 
-/* =================================
+/* =====================================
    15. MOBILE
-================================= */
+===================================== */
 
 @media (max-width: 600px) {
 
@@ -692,14 +684,21 @@ footer p {
     height: 32px;
   }
 
-  /* Homepage remains plain white */
+  /* Homepage stays white */
 
   .hero {
     min-height: 570px;
     min-height: 75svh;
     padding: 60px 7%;
 
-    background: #FFFFFF !important;
+    background: #FFFFFF;
+  }
+
+  .hero-logo {
+    width: 82px;
+    height: 90px;
+    font-size: 27px;
+    margin-bottom: 22px;
   }
 
   .hero h1 {
@@ -728,7 +727,7 @@ footer p {
     gap: 13px;
   }
 
-  /* Watermark visible on other sections */
+  /* Watermark on other sections */
 
   body::before {
     background-size: min(95vw, 430px) auto;
@@ -737,9 +736,9 @@ footer p {
   }
 }
 
-/* =================================
+/* =====================================
    16. SMALL MOBILE
-================================= */
+===================================== */
 
 @media (max-width: 360px) {
 
@@ -757,9 +756,9 @@ footer p {
   }
 }
 
-/* =================================
+/* =====================================
    17. ACCESSIBILITY
-================================= */
+===================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -778,9 +777,9 @@ footer p {
 
 <body>
 
-<!-- =================================
+<!-- =====================================
      HEADER
-================================= -->
+===================================== -->
 
 <header>
 
@@ -808,9 +807,9 @@ footer p {
 </header>
 
 
-<!-- =================================
+<!-- =====================================
      ANNOUNCEMENT
-================================= -->
+===================================== -->
 
 <div class="announcement">
 
@@ -825,13 +824,18 @@ footer p {
 
 <main>
 
-<!-- =================================
+<!-- =====================================
      HOME / HERO
-================================= -->
+===================================== -->
 
 <section class="hero" id="home">
 
   <div class="hero-content">
+
+    <!-- LARGE HOMEPAGE LOGO -->
+    <div class="hero-logo">
+      WN.
+    </div>
 
     <div class="hero-label">
       WELCOME TO MY WEBSITE
@@ -857,9 +861,9 @@ footer p {
 </section>
 
 
-<!-- =================================
+<!-- =====================================
      STATUS
-================================= -->
+===================================== -->
 
 <section class="section status-section">
 
@@ -907,9 +911,9 @@ footer p {
 </section>
 
 
-<!-- =================================
+<!-- =====================================
      ABOUT
-================================= -->
+===================================== -->
 
 <section class="section about-section" id="about">
 
@@ -940,9 +944,9 @@ footer p {
 </section>
 
 
-<!-- =================================
+<!-- =====================================
      PROJECTS
-================================= -->
+===================================== -->
 
 <section class="section projects-section" id="projects">
 
@@ -1013,9 +1017,9 @@ footer p {
 </section>
 
 
-<!-- =================================
+<!-- =====================================
      LEARNING JOURNEY
-================================= -->
+===================================== -->
 
 <section class="section journey-section" id="journey">
 
@@ -1094,9 +1098,9 @@ footer p {
 </section>
 
 
-<!-- =================================
+<!-- =====================================
      CONTACT
-================================= -->
+===================================== -->
 
 <section class="section contact-section" id="contact">
 
@@ -1124,9 +1128,9 @@ footer p {
 </main>
 
 
-<!-- =================================
+<!-- =====================================
      FOOTER
-================================= -->
+===================================== -->
 
 <footer>
 
@@ -1137,9 +1141,9 @@ footer p {
 </footer>
 
 
-<!-- =================================
+<!-- =====================================
      LIVE UPDATE
-================================= -->
+===================================== -->
 
 <script>
 
